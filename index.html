@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b14">
+  <title>GameVault — Gaming Marketplace</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">G</span><span>GAME<span class="purple">VAULT</span></span></a>
+    <nav class="desktop-nav">
+      <a class="active" href="#marketplace">Marketplace</a>
+      <a href="#games">Games</a>
+      <a href="#how">How it works</a>
+    </nav>
+    <div class="header-actions">
+      <button class="btn btn-ghost" id="loginBtn">Log in</button>
+      <button class="btn btn-primary" id="signupBtn">Sign up</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-glow"></div>
+      <div class="hero-content">
+        <span class="eyebrow"><span class="live-dot"></span> THE GAMING MARKETPLACE</span>
+        <h1>YOUR GAME.<br><span class="gradient-text">YOUR ADVANTAGE.</span></h1>
+        <p>Discover gaming accounts, items and digital services from a community of players.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-large" href="#marketplace">Explore marketplace <span>↗</span></a>
+          <button class="btn btn-outline btn-large" id="sellHero">Become a seller</button>
+        </div>
+        <div class="trust-row"><span>✓ Browse game categories</span><span>✓ Compare listings</span><span>✓ Find your next upgrade</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="vault-card"><div class="vault-symbol">G</div><span>GAMEVAULT</span><small>LEVEL UP</small></div>
+        <div class="float-tag tag-one">🎮 PLAYER MARKET</div>
+        <div class="float-tag tag-two">✦ DIGITAL GOODS</div>
+      </div>
+    </section>
+
+    <section class="section" id="games">
+      <div class="section-heading">
+        <div><span class="eyebrow">FIND YOUR GAME</span><h2>Explore categories</h2></div>
+        <span class="muted">Choose a game to browse listings</span>
+      </div>
+      <div class="game-grid" id="gameGrid"></div>
+    </section>
+
+    <section class="section marketplace" id="marketplace">
+      <div class="section-heading listing-heading">
+        <div><span class="eyebrow">PLAYER-TO-PLAYER MARKET</span><h2>Featured listings</h2></div>
+        <button class="btn btn-outline" id="sellBtn">＋ Sell an item</button>
+      </div>
+      <div class="toolbar">
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search accounts, items, games..."></label>
+        <select id="gameFilter" aria-label="Filter by game"><option value="All">All games</option></select>
+        <select id="typeFilter" aria-label="Filter by listing type"><option value="All">All categories</option><option>Accounts</option><option>Items</option><option>Currency</option><option>Services</option></select>
+        <select id="sortFilter" aria-label="Sort listings"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>
+      </div>
+      <div class="results-line"><span id="resultCount">0 listings</span><span class="demo-note">Sample listings · Demo prices</span></div>
+      <div class="product-grid" id="productGrid"></div>
+      <div class="empty-state hidden" id="emptyState">No listings match your search. Try another game or keyword.</div>
+    </section>
+
+    <section class="seller-banner" id="how">
+      <div><span class="eyebrow">GOT SOMETHING TO TRADE?</span><h2>Turn your inventory<br>into opportunity.</h2><p>Set up a seller profile and prepare to list your gaming products.</p></div>
+      <button class="btn btn-primary btn-large" id="sellerBannerBtn">Start selling <span>↗</span></button>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-mark">G</span><span>GAME<span class="purple">VAULT</span></span></a><span>© 2026 GameVault. Independent marketplace concept.</span><span class="footer-status">● Prototype mode</span></footer>
+
+  <dialog id="infoDialog">
+    <form method="dialog" class="dialog-close"><button aria-label="Close">×</button></form>
+    <div class="dialog-icon">G</div><h2 id="dialogTitle">Coming in the next phase</h2>
+    <p id="dialogText">This is a frontend prototype. We'll connect this feature to real accounts and services in a later step.</p>
+    <button class="btn btn-primary dialog-ok" id="dialogOk">Got it</button>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
