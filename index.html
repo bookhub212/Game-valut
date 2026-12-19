@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#090b14">
   <title>GameVault — Gaming Marketplace</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style-additions.css">
 </head>
 <body>
   <header class="topbar">
@@ -16,8 +17,10 @@
       <a href="#how">How it works</a>
     </nav>
     <div class="header-actions">
+      <span id="userGreeting" class="user-greeting hidden"></span>
       <button class="btn btn-ghost" id="loginBtn">Log in</button>
       <button class="btn btn-primary" id="signupBtn">Sign up</button>
+      <button class="btn btn-ghost hidden" id="logoutBtn">Log out</button>
     </div>
   </header>
 
@@ -72,14 +75,55 @@
     </section>
   </main>
 
-  <footer><a class="brand" href="#"><span class="brand-mark">G</span><span>GAME<span class="purple">VAULT</span></span></a><span>© 2026 GameVault. Independent marketplace concept.</span><span class="footer-status">● Prototype mode</span></footer>
+  <footer><a class="brand" href="#"><span class="brand-mark">G</span><span>GAME<span class="purple">VAULT</span></span></a><span>© 2026 GameVault. Independent marketplace concept.</span><span class="footer-status">● Authentication enabled · Demo listings</span></footer>
+
+  <dialog id="authDialog" class="auth-dialog">
+    <form method="dialog" class="dialog-close"><button aria-label="Close">×</button></form>
+    <div class="dialog-icon">G</div>
+    <h2 id="authTitle">Welcome to GameVault</h2>
+    <p id="authSubtitle" class="auth-subtitle">Sign in to your player account.</p>
+
+    <form id="authForm" class="auth-form">
+      <div id="usernameGroup" class="field-group hidden">
+        <label for="authUsername">Username</label>
+        <input id="authUsername" type="text" minlength="3" maxlength="24" autocomplete="username" placeholder="Choose a username">
+      </div>
+
+      <div class="field-group">
+        <label for="authEmail">Email address</label>
+        <input id="authEmail" type="email" required autocomplete="email" placeholder="you@example.com">
+      </div>
+
+      <div class="field-group">
+        <label for="authPassword">Password</label>
+        <input id="authPassword" type="password" required minlength="8" autocomplete="current-password" placeholder="At least 8 characters">
+      </div>
+
+      <div id="roleGroup" class="field-group hidden">
+        <label for="authRole">Account type</label>
+        <select id="authRole">
+          <option value="buyer">Buyer</option>
+          <option value="seller">Seller</option>
+        </select>
+      </div>
+
+      <p id="authMessage" class="auth-message" aria-live="polite"></p>
+      <button id="authSubmit" class="btn btn-primary auth-submit" type="submit">Log in</button>
+    </form>
+
+    <p class="auth-switch"><span id="authSwitchText">New to GameVault?</span>
+      <button type="button" id="authSwitchBtn">Create an account</button>
+    </p>
+  </dialog>
 
   <dialog id="infoDialog">
     <form method="dialog" class="dialog-close"><button aria-label="Close">×</button></form>
-    <div class="dialog-icon">G</div><h2 id="dialogTitle">Coming in the next phase</h2>
-    <p id="dialogText">This is a frontend prototype. We'll connect this feature to real accounts and services in a later step.</p>
+    <div class="dialog-icon">G</div><h2 id="dialogTitle">GameVault</h2>
+    <p id="dialogText"></p>
     <button class="btn btn-primary dialog-ok" id="dialogOk">Got it</button>
   </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="app.js"></script>
 </body>
 </html>

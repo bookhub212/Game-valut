@@ -1,0 +1,90 @@
+/* GameVault Phase 2 — authentication additions. Keep your original style.css. */
+.user-greeting {
+  max-width: 170px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #c8b7ff;
+  font-size: 11px;
+  font-weight: 700;
+}
+.auth-dialog {
+  max-height: min(90vh, 680px);
+  overflow-y: auto;
+}
+.auth-dialog h2 {
+  font: 700 23px 'Space Grotesk', sans-serif;
+  margin: 0 0 8px;
+}
+.auth-subtitle {
+  margin: 0 0 20px;
+}
+.auth-form {
+  display: grid;
+  gap: 13px;
+  text-align: left;
+}
+.field-group {
+  display: grid;
+  gap: 7px;
+}
+.field-group label {
+  color: #cbd0df;
+  font-size: 11px;
+  font-weight: 700;
+}
+.field-group input,
+.field-group select {
+  width: 100%;
+  min-height: 43px;
+  border: 1px solid #343d59;
+  border-radius: 8px;
+  outline: none;
+  background: #0d1221;
+  color: #f4f5fb;
+  padding: 10px 12px;
+  font-size: 13px;
+}
+.field-group input:focus,
+.field-group select:focus {
+  border-color: #9b72ff;
+  box-shadow: 0 0 0 3px #9b72ff20;
+}
+.auth-submit {
+  width: 100%;
+  min-height: 43px;
+  margin-top: 3px;
+}
+.auth-submit:disabled {
+  opacity: .65;
+  cursor: wait;
+  transform: none;
+}
+.auth-message {
+  min-height: 0;
+  margin: 0;
+  color: #79ddb0;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.auth-message.error {
+  color: #ff929b;
+}
+.auth-switch {
+  margin: 18px 0 0;
+  color: #9da6bd;
+  font-size: 11px;
+}
+.auth-switch button {
+  border: 0;
+  background: transparent;
+  color: #c2aaff;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  padding: 3px 4px;
+}
+@media(max-width:650px) {
+  .user-greeting { max-width: 90px; font-size: 9px; }
+  .auth-dialog { padding: 25px 20px; }
+}
